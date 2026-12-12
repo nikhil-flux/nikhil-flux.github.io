@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nikhil | DevOps Engineer</title>
-<meta name="description" content="Nikhil (nikz) - aspiring DevOps engineer. Kubernetes, Docker, CI/CD, chaos engineering.">
+<meta name="description" content="Nikhil (nikz) - aspiring DevOps engineer. Kubernetes, Terraform, GitOps, CI/CD, observability and chaos engineering.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -108,7 +108,7 @@ section{padding:90px 0}
 .bar i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .bar i:nth-child(1){background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
 .bar span{margin-left:8px}
-.bar em{margin-left:auto;font-style:normal;font-size:10px;padding:2px 9px;border-radius:999px;border:1px solid var(--line)}
+.bar em{margin-left:auto;font-style:normal;font-size:10px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
 .bar em.ok{color:var(--cyan);border-color:rgba(77,240,208,.4)}
 .bar em.wip{color:var(--pink);border-color:rgba(255,93,143,.4)}
 .body{padding:18px;font-size:13px}
@@ -121,11 +121,14 @@ section{padding:90px 0}
 
 /* projects */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid .proj:last-child:nth-child(odd){grid-column:1/-1}
 .proj{transition:.25s}
 .proj:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 14px 40px rgba(20,80,200,.35)}
+.proj .body{display:flex;flex-direction:column;height:calc(100% - 38px)}
 .proj h3{font-size:17px;margin-bottom:8px}
 .proj p{font-size:12.5px;color:var(--muted);margin-bottom:14px}
 .proj .chips{margin-bottom:16px}
+.proj .btn{align-self:flex-start;margin-top:auto}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
 .reveal.in{opacity:1;transform:none}
 
@@ -222,11 +225,11 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
     </div>
     <div class="chips">
       <span class="chip">Kubernetes</span><span class="chip">Docker</span><span class="chip">Terraform</span>
-      <span class="chip">CI/CD</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Linux</span>
+      <span class="chip">GitHub Actions</span><span class="chip">Argo CD</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Linux</span>
     </div>
     <div class="stats">
-      <div class="stat"><b data-n="6">0</b><span>projects shipped</span></div>
-      <div class="stat"><b data-n="6">0</b><span>core tools</span></div>
+      <div class="stat"><b data-n="8">0</b><span>projects shipped</span></div>
+      <div class="stat"><b data-n="8">0</b><span>core tools</span></div>
       <div class="stat"><b data-n="1">0</b><span>chaos lab</span></div>
       <div class="stat"><b>24/7</b><span>learning mode</span></div>
     </div>
@@ -311,7 +314,8 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
           <ul style="margin-top:14px">
             <li>containerise apps with Docker</li>
             <li>deploy and roll back on Kubernetes</li>
-            <li>automate with CI/CD and Terraform</li>
+            <li>automate with CI/CD, GitOps and Terraform</li>
+            <li>scan every build for vulnerabilities and secrets</li>
             <li>observe with Prometheus and Grafana</li>
           </ul>
         </div>
@@ -320,9 +324,11 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
         <div class="bar"><i></i><i></i><i></i><span>tech_stack.yaml</span></div>
         <div class="body stack">
           <b>ops</b><span>Kubernetes · Docker · Linux · Nginx</span>
-          <b>iac</b><span>Terraform · Helm</span>
-          <b>ci/cd</b><span>GitHub Actions · ArgoCD</span>
-          <b>obs</b><span>Prometheus · Grafana · Slack alerts</span>
+          <b>iac</b><span>Terraform · Helm · Kustomize</span>
+          <b>ci/cd</b><span>GitHub Actions · Argo CD</span>
+          <b>cloud</b><span>AWS: EC2 · VPC · S3 · ECR · CloudWatch</span>
+          <b>sec</b><span>Trivy · Bandit · Gitleaks</span>
+          <b>obs</b><span>Prometheus · Grafana · Alertmanager · Slack</span>
           <b>chaos</b><span>Chaos Mesh</span>
           <b>code</b><span>Python · Node.js · Bash</span>
         </div>
@@ -390,46 +396,96 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
 
 <section id="projects">
   <div class="wrap">
-    <div class="sec-head"><h2>Things I've shipped</h2><p>total: 6 · <span class="g">4 deployed</span> · <span class="r">2 in progress</span></p></div>
+    <div class="sec-head"><h2>Things I've shipped</h2><p>total: 11 · <span class="g">8 shipped</span> · <span class="r">3 in progress</span></p></div>
     <div class="grid">
 
       <article class="card win proj reveal">
-        <div class="bar"><i></i><i></i><i></i><span>chaos-lab.yaml</span><em class="ok">● deployed</em></div>
+        <div class="bar"><i></i><i></i><i></i><span>gitops-k8s-platform.yaml</span><em class="ok">● shipped</em></div>
+        <div class="body">
+          <h3>GitOps Kubernetes Platform</h3>
+          <p>Push to main and the app updates itself. Terraform provisions k3s on AWS EC2, GitHub Actions builds the image and bumps the tag in git, and Argo CD syncs it to the cluster. Prometheus and Grafana monitor it.</p>
+          <div class="chips"><span class="chip">Terraform</span><span class="chip">k3s</span><span class="chip">GitHub Actions</span><span class="chip">Argo CD</span><span class="chip">Prometheus</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/gitops-k8s-platform" target="_blank" rel="noopener">&gt; view_source()</a>
+        </div>
+      </article>
+
+      <article class="card win proj reveal">
+        <div class="bar"><i></i><i></i><i></i><span>k8s-observability.yaml</span><em class="ok">● shipped</em></div>
+        <div class="body">
+          <h3>Kubernetes Observability Platform</h3>
+          <p>Prometheus, Grafana and Alertmanager on Kubernetes using the kube-prometheus-stack Helm chart. A RED-metrics dashboard, seven alert rules routed to Slack, and promtool unit tests running in CI.</p>
+          <div class="chips"><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Alertmanager</span><span class="chip">Helm</span><span class="chip">promtool</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/k8s-observability" target="_blank" rel="noopener">&gt; view_source()</a>
+        </div>
+      </article>
+
+      <article class="card win proj reveal">
+        <div class="bar"><i></i><i></i><i></i><span>chaos-lab.yaml</span><em class="ok">● shipped</em></div>
         <div class="body">
           <h3>Chaos Engineering Lab</h3>
-          <p>Microservice app on Kubernetes, deliberately broken with Chaos Mesh. Grafana dashboards and Slack alerts show how the system reacts.</p>
-          <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Chaos Mesh</span><span class="chip">Grafana</span><span class="chip">Terraform</span></div>
+          <p>A three-service shop on local Kubernetes, deliberately broken with Chaos Mesh. Grafana dashboards and Slack alerts show the impact and the recovery. Terraform builds the platform, and CI runs a resilience gate that fails a PR if pods don't recover.</p>
+          <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Chaos Mesh</span><span class="chip">Grafana</span><span class="chip">Terraform</span><span class="chip">GitHub Actions</span></div>
           <a class="btn sm" href="https://github.com/nikhil-flux/chaos-lab" target="_blank" rel="noopener">&gt; view_source()</a>
         </div>
       </article>
 
       <article class="card win proj reveal">
-        <div class="bar"><i></i><i></i><i></i><span>rolling-updates.yaml</span><em class="ok">● deployed</em></div>
+        <div class="bar"><i></i><i></i><i></i><span>secure-pipeline.yml</span><em class="ok">● shipped</em></div>
         <div class="body">
-          <h3>Zero-Downtime Rolling Updates</h3>
-          <p>Part of my Shortlink Platform project: the Kubernetes Deployment uses a RollingUpdate strategy with readiness probes, replacing pods one at a time with no downtime.</p>
-          <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Kustomize</span><span class="chip">Shortlink Platform</span></div>
+          <h3>Secure CI Pipeline (DevSecOps)</h3>
+          <p>A small Flask API wrapped in a security-first pipeline: lint and tests, Bandit, Gitleaks, pip-audit, Hadolint, a Trivy scan that fails on HIGH and CRITICAL issues, and an SBOM. The image is multi-stage and runs as non-root.</p>
+          <div class="chips"><span class="chip">GitHub Actions</span><span class="chip">Trivy</span><span class="chip">Bandit</span><span class="chip">Gitleaks</span><span class="chip">Docker</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/secure-pipeline" target="_blank" rel="noopener">&gt; view_source()</a>
+        </div>
+      </article>
+
+      <article class="card win proj reveal">
+        <div class="bar"><i></i><i></i><i></i><span>shortlink-platform.yaml</span><em class="ok">● shipped</em></div>
+        <div class="body">
+          <h3>Shortlink Platform</h3>
+          <p>A URL shortener built as an end-to-end DevOps project. Kustomize with probes, rolling updates, an HPA and a NetworkPolicy; CI that scans with Trivy, pushes to GHCR and smoke-tests on a kind cluster; Terraform for ECR with a GitHub OIDC role, so CI needs no stored AWS keys.</p>
+          <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Kustomize</span><span class="chip">HPA</span><span class="chip">GitHub Actions</span><span class="chip">Terraform</span></div>
           <a class="btn sm" href="https://github.com/nikhil-flux/Shortlink-platform" target="_blank" rel="noopener">&gt; view_source()</a>
         </div>
       </article>
 
       <article class="card win proj reveal">
-        <div class="bar"><i></i><i></i><i></i><span>hpa-autoscaling.yaml</span><em class="ok">● deployed</em></div>
+        <div class="bar"><i></i><i></i><i></i><span>steepline.app</span><em class="ok">● shipped</em></div>
         <div class="body">
-          <h3>HPA Autoscaling</h3>
-          <p>Part of my Shortlink Platform project: a Horizontal Pod Autoscaler that scales the app between 2 and 6 replicas, targeting 70% CPU.</p>
-          <div class="chips"><span class="chip">Kubernetes</span><span class="chip">HPA</span><span class="chip">Kustomize</span></div>
-          <a class="btn sm" href="https://github.com/nikhil-flux/Shortlink-platform" target="_blank" rel="noopener">&gt; view_source()</a>
+          <h3>Steepline App</h3>
+          <p>A small tea store, with the real project being the pipeline around it. GitHub Actions lints, builds, scans and deploys to an AWS EC2 free-tier server over SSH. Terraform provisions it with CloudWatch alarms and a budget alert; Prometheus and Grafana monitor it.</p>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Terraform</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">AWS EC2</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/steepline" target="_blank" rel="noopener">&gt; view_source()</a>
         </div>
       </article>
 
-            <article class="card win proj reveal">
-        <div class="bar"><i></i><i></i><i></i><span>steepline.app</span><em class="ok">● deployed</em></div>
+      <article class="card win proj reveal">
+        <div class="bar"><i></i><i></i><i></i><span>tier-3-vpc.tf</span><em class="ok">● shipped</em></div>
         <div class="body">
-          <h3>Steepline App</h3>
-          <p>A small tea store, with the real project being the DevOps pipeline around it: containerised, built and deployed automatically, provisioned as code and monitored on an AWS EC2 server.</p>
-          <div class="chips"><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">Terraform</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">AWS EC2</span></div>
-          <a class="btn sm" href="https://github.com/nikhil-flux/steepline" target="_blank" rel="noopener">&gt; view_source()</a>
+          <h3>Three-Tier VPC on AWS</h3>
+          <p>A Terraform module for a three-tier network across three Availability Zones: public web, private app and isolated database subnets, with NAT gateways and security groups that only let traffic flow down the tiers.</p>
+          <div class="chips"><span class="chip">Terraform</span><span class="chip">AWS VPC</span><span class="chip">Security Groups</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/tier-3-vpc" target="_blank" rel="noopener">&gt; view_source()</a>
+        </div>
+      </article>
+
+      <article class="card win proj reveal">
+        <div class="bar"><i></i><i></i><i></i><span>voting-app-k8s.yaml</span><em class="ok">● shipped</em></div>
+        <div class="body">
+          <h3>Voting App on Kubernetes</h3>
+          <p>A multi-service voting app using Deployments, Services, a Secret and a PVC so votes survive a Postgres restart. Adds probes, resource limits and a GitHub Actions job that validates every manifest with kubeconform.</p>
+          <div class="chips"><span class="chip">Kubernetes</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span><span class="chip">GitHub Actions</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/voting-app-k8s" target="_blank" rel="noopener">&gt; view_source()</a>
+        </div>
+      </article>
+
+      <article class="card win proj reveal">
+        <div class="bar"><i></i><i></i><i></i><span>multi-region-dr.tf</span><em class="wip">● prototype</em></div>
+        <div class="body">
+          <h3>Multi-Region Disaster Recovery</h3>
+          <p>A cold-standby DR design across us-east-1 and us-west-2, written in Terraform: a VPC, load balancer, EC2 with Nginx and a versioned S3 bucket in each region, plus a Python health check that watches the primary.</p>
+          <div class="chips"><span class="chip">Terraform</span><span class="chip">AWS</span><span class="chip">ALB</span><span class="chip">S3</span><span class="chip">Python</span></div>
+          <a class="btn sm" href="https://github.com/nikhil-flux/aws-multi-region-disaster-recovery" target="_blank" rel="noopener">&gt; view_source()</a>
         </div>
       </article>
 
@@ -443,11 +499,12 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
         </div>
       </article>
 
-            <article class="card win proj reveal">
+      <article class="card win proj reveal">
         <div class="bar"><i></i><i></i><i></i><span>sehwas-random-chat.app</span><em class="wip">● in progress</em></div>
         <div class="body">
           <h3>Sehwas Random Chat App</h3>
           <p>An Omegle-style random chat app that connects you with a stranger anywhere in the world, from one corner of the globe to another. Still being built.</p>
+          <div class="chips"><span class="chip">JavaScript</span></div>
           <a class="btn sm" href="https://github.com/nikhil-flux/sehwas-random-chat-app" target="_blank" rel="noopener">&gt; view_source()</a>
         </div>
       </article>
@@ -476,7 +533,7 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
   </div>
 </section>
 
-<footer>© <span id="yr"></span> Nikhil · built by hand · a little nicotine · too much caffeine</footer>
+<footer>© <span id="yr"></span> Nikhil · built by hand · too much caffeine</footer>
 
 <script>
 // typing effect
@@ -539,9 +596,9 @@ document.getElementById('yr').textContent=new Date().getFullYear();
     help:function(){return 'commands: whoami, ls, cat resume, skills, projects, kubectl get pods, github, contact, clear';},
     whoami:function(){return 'nikhil - aspiring DevOps engineer. I build things on Kubernetes and then break them on purpose.';},
     ls:function(){return 'projects/  skills.yaml  resume.pdf  README.md';},
-    'cat resume':function(){return 'opening resume.pdf ...\n(add your link: resume.pdf)';},
-    skills:function(){return 'kubernetes  docker  terraform  ci/cd  prometheus  grafana  linux  python  bash';},
-    projects:function(){return '1. chaos-lab\n2. rolling-updates\n3. hpa-autoscaling\n4. steepline\n5. video-chat-pipeline\n6. sehwas-random-chat';},
+    'cat resume':function(){return 'resume.pdf - use the ./download_resume button on this page.';},
+    skills:function(){return 'kubernetes  docker  terraform  github-actions  argo-cd  prometheus  grafana  aws  linux  python  bash';},
+    projects:function(){return '1. gitops-k8s-platform\n2. k8s-observability\n3. chaos-lab\n4. secure-pipeline\n5. shortlink-platform\n6. steepline\n7. tier-3-vpc\n8. voting-app-k8s\n9. multi-region-dr (prototype)\n10. video-chat-pipeline (wip)\n11. sehwas-random-chat (wip)';},
     'kubectl get pods':function(){return 'NAME        READY   STATUS    RESTARTS\nweb-7d9f    1/1     Running   0\nweb-8c2a    1/1     Running   0\nweb-1b4e    1/1     Running   0\nprometheus  1/1     Running   0';},
     github:function(){return 'https://github.com/nikhil-flux';},
     contact:function(){return 'email: ng5196340@gmail.com  |  open to DevOps roles';},
