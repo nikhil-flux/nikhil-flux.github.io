@@ -75,6 +75,13 @@ h1{font-size:clamp(38px,6vw,64px);line-height:1.05;text-shadow:0 0 30px rgba(120
 .orbit{transform-box:view-box;transform-origin:340px 150px;animation:spin 14s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 
+/* architecture */
+.arch{padding:14px;overflow-x:auto}
+.arch svg{display:block;width:100%;min-width:720px;height:auto}
+.arch a:hover rect{stroke-width:2.5}
+.arch-note{font-size:12px;color:var(--muted);text-align:center;margin-top:14px}
+.arch-note a{color:var(--cyan);border-bottom:1px dashed var(--cyan)}
+
 /* sections */
 section{padding:90px 0}
 .sec-head{text-align:center;margin-bottom:46px}
@@ -208,7 +215,7 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
 <nav>
   <div class="wrap">
     <a href="#top" class="logo"><b>nikhil</b>.sh<small>devops &amp; cloud-native</small></a>
-    <div class="links"><a href="#about">/about</a><a href="#lab">/lab</a><a href="#projects">/projects</a><a href="#resume">/resume</a><a href="#contact">/contact</a></div>
+    <div class="links"><a href="#architecture">/architecture</a><a href="#about">/about</a><a href="#lab">/lab</a><a href="#projects">/projects</a><a href="#resume">/resume</a><a href="#contact">/contact</a></div>
     <div class="nav-r"><span><i class="dot"></i>open to work</span><a class="btn sm" href="#contact">&gt;hire_me</a></div>
   </div>
 </nav>
@@ -285,6 +292,42 @@ input[type=range]{width:100%;accent-color:var(--cyan)}
     </div>
   </div>
 </header>
+
+<section id="architecture" style="padding-bottom:30px">
+  <div class="wrap">
+    <div class="sec-head"><h2>Architecture</h2><p>how the repos connect · tap a box for its code · swipe sideways on a phone</p></div>
+    <div class="card arch reveal">
+<svg id="arch-svg" viewBox="0 0 1000 640" role="img" aria-label="Architecture: Terraform repos provision AWS resources; finops-guard audits the AWS account and starts or stops dev-tagged EC2; voting-app-k8s runs on any Kubernetes cluster and is not wired to the others" font-family="'JetBrains Mono',monospace">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4df0d0"/></marker></defs>
+<rect x="16" y="30" width="348" height="570" rx="14" fill="none" stroke="#4d8dff" stroke-opacity=".45"/>
+<path d="M364 302L465 302" stroke="#4df0d0" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<text x="414" y="278" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">provisions</text>
+<text x="414" y="292" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">(apply)</text>
+<path d="M780 228L665 228" stroke="#4df0d0" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<text x="722" y="194" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">audit,</text>
+<text x="722" y="208" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">start/stop</text>
+<path d="M880 276L880 360" stroke="#4df0d0" stroke-width="1.8" fill="none" marker-end="url(#ah)"/>
+<text x="912" y="322" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">report</text>
+<path d="M190 180L190 134" stroke="#4df0d0" stroke-width="1.8" fill="none" marker-end="url(#ah)" stroke-dasharray="6 6" stroke-opacity=".75"/>
+<text x="262" y="161" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">could use its VPC</text>
+<path d="M350 552L465 552" stroke="#4df0d0" stroke-width="1.8" fill="none" marker-end="url(#ah)" stroke-dasharray="6 6" stroke-opacity=".75"/>
+<text x="408" y="540" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">could host</text>
+<a href="https://github.com/nikhil-flux/tier-3-vpc" target="_blank" rel="noopener"><rect x="30" y="70" width="320" height="64" rx="10" fill="#0a1e50" stroke="#4d8dff"/><text x="190.0" y="90" fill="#4d8dff" font-size="14" font-weight="700" text-anchor="middle">tier-3-vpc</text><text x="190.0" y="107" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">VPC only, no EC2</text><text x="190.0" y="122" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">tags: Environment, Project</text></a>
+<a href="https://github.com/nikhil-flux/terraform-aws-nginx-ec2" target="_blank" rel="noopener"><rect x="30" y="180" width="320" height="64" rx="10" fill="#0a1e50" stroke="#4d8dff"/><text x="190.0" y="200" fill="#4d8dff" font-size="14" font-weight="700" text-anchor="middle">terraform-aws-nginx-ec2</text><text x="190.0" y="217" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">Nginx on EC2</text><text x="190.0" y="232" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">tags: Name only</text></a>
+<a href="https://github.com/nikhil-flux/aws-terraform-infrastructure" target="_blank" rel="noopener"><rect x="30" y="270" width="320" height="64" rx="10" fill="#0a1e50" stroke="#4d8dff"/><text x="190.0" y="290" fill="#4d8dff" font-size="14" font-weight="700" text-anchor="middle">aws-terraform-infrastructure</text><text x="190.0" y="307" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">VPC, EC2, S3, remote state</text><text x="190.0" y="322" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">EC2 tags: Name only</text></a>
+<a href="https://github.com/nikhil-flux/aws-multi-region-disaster-recovery" target="_blank" rel="noopener"><rect x="30" y="360" width="320" height="64" rx="10" fill="#0a1e50" stroke="#4d8dff"/><text x="190.0" y="380" fill="#4d8dff" font-size="14" font-weight="700" text-anchor="middle">multi-region-dr (prototype)</text><text x="190.0" y="397" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">EC2 + ALB + S3 in 2 regions</text><text x="190.0" y="412" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">tags: Name only</text></a>
+<a href="https://github.com/nikhil-flux/gitops-k8s-platform" target="_blank" rel="noopener"><rect x="30" y="520" width="320" height="64" rx="10" fill="#0a1e50" stroke="#4d8dff"/><text x="190.0" y="540" fill="#4d8dff" font-size="14" font-weight="700" text-anchor="middle">gitops-k8s-platform</text><text x="190.0" y="557" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">k3s on EC2, Argo CD</text><text x="190.0" y="572" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">EC2 tags: Name, Project</text></a>
+<rect x="465" y="180" width="200" height="244" rx="10" fill="#0a1e50" stroke="#8fa6d6"/><text x="565.0" y="208" fill="#dfe9ff" font-size="14" font-weight="700" text-anchor="middle">AWS account</text><text x="565.0" y="225" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">EC2, EBS, EIPs,</text><text x="565.0" y="240" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">snapshots,</text><text x="565.0" y="255" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">Cost Explorer</text>
+<a href="https://github.com/nikhil-flux/finops-guard" target="_blank" rel="noopener"><rect x="780" y="180" width="200" height="96" rx="10" fill="#0a1e50" stroke="#4df0d0"/><text x="880.0" y="208" fill="#4df0d0" font-size="14" font-weight="700" text-anchor="middle">finops-guard</text><text x="880.0" y="225" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">GitHub Actions + Python</text><text x="880.0" y="240" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">login via OIDC</text><text x="880.0" y="255" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">one region per run</text></a>
+<rect x="780" y="360" width="200" height="64" rx="10" fill="#0a1e50" stroke="#8fa6d6"/><text x="880.0" y="380" fill="#dfe9ff" font-size="14" font-weight="700" text-anchor="middle">Slack / Actions log</text><text x="880.0" y="397" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">reports</text>
+<a href="https://github.com/nikhil-flux/voting-app-k8s" target="_blank" rel="noopener"><rect x="465" y="520" width="250" height="64" rx="10" fill="#0a1e50" stroke="#ff5d8f"/><text x="590.0" y="540" fill="#ff5d8f" font-size="14" font-weight="700" text-anchor="middle">voting-app-k8s</text><text x="590.0" y="557" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">runs on any cluster</text><text x="590.0" y="572" fill="#8fa6d6" font-size="11" font-weight="400" text-anchor="middle">(minikube, kind, ...)</text></a>
+<text x="30" y="56" fill="#4d8dff" font-size="15" font-weight="400" text-anchor="start">Terraform</text>
+<text x="500" y="624" fill="#dfe9ff" font-size="13" font-weight="400" text-anchor="middle">solid = in the code today  ·  dashed = possible, not wired</text>
+</svg>
+    </div>
+    <p class="arch-note">finops-guard stops or starts only EC2 tagged Environment=dev, and reports running instances missing Environment, Owner or Project tags. <a href="architecture.excalidraw" download>Excalidraw source</a></p>
+  </div>
+</section>
 
 <section class="gauge-sec" id="platform">
   <div class="wrap">
